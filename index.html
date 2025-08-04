@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Лучшие моменты сериала Игра престолов</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: url('background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: sans-serif;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .grid-wrapper {
+      transition: filter 0.3s ease;
+    }
+
+    .grid-wrapper.blur {
+      filter: blur(5px);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    .cell {
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .cell img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .cell .number {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 14px;
+      z-index: 2;
+    }
+
+    /* Всплывающий блок */
+    .popup-hover {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.95);
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 90%;
+      max-height: 90%;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      pointer-events: none;
+      transition: transform 0.3s ease;
+      color: white;
+    }
+
+    .popup-hover.show {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .popup-hover img {
+      max-width: 400px;
+      max-height: 80vh;
+      border-radius: 10px;
+    }
+
+    .popup-text {
+      max-width: 400px;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 800px) {
+      .popup-hover {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .popup-hover img {
+        max-width: 100%;
+      }
+
+      .popup-text {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grid-wrapper" id="gridWrapper">
+    <div class="grid">
+
+      <div class="cell" onmouseenter="showPopup('1.jpg', 'вскоре откроется')" onmouseleave="hidePopup()">
+        <div class="number">1</div>
+        <img src="1.jpg" alt="">
+      </div>
+
+      <div class="cell" onmouseenter="showPopup('битва бастардов.png', 'Эпичная битва. Возмездие Старков. Конец Болтонов')" onmouseleave="hidePopup()">
+        <div class="number">2</div>
+        <img src="битва бастардов.png" alt="Момент 2">
+      </div>
+
+      <div class="cell" onmouseenter="showPopup('правда.png', 'Шикарный сюжетный поворот, к которому грамотно подвели')" onmouseleave="hidePopup()">
+        <div class="number">3</div>
+        <img src="правда.png" alt="Момент 3">
+      </div>
+
+      <div class="cell" onmouseenter="showPopup('месть.png', 'Месть нашего любимого ассасина за Красную свадьбу')" onmouseleave="hidePopup()">
+        <div class="number">4</div>
+        <img src="месть.png" alt="Момент 4">
+      </div>
+
+      <div class="cell" onmouseenter="showPopup('красная свадьба.png', 'Ужасное предательство и убийство сразу двух персонажей')" onmouseleave="hidePopup()">
+        <div class="number">5</div>
+        <img src="красная свадьба.png" alt="Момент 5">
+      </div>
+
+      <div class="cell" onmouseenter="showPopup('смерть джоффри.png', 'Милашка умер. Грустим. (на самом деле нет)')" onmouseleave="hidePopup()">
+        <div class="number">6</div>
+        <img src="смерть джоффри.png" alt="Момент 6">
+      </div>
+
+      <div class="cell" onmouseenter="showPopup('Смерть и воскрешение Джона Сноу.png', 'То, что шокировало даже больше, чем Красная свадьба')" onmouseleave="hidePopup()">
+        <div class="number">7</div>
+        <img src="Смерть и воскрешение Джона Сноу.png" alt="Момент 7">
+      </div>
+
+      <div class="cell" onmouseenter="showPopup('свет.png', 'Красивое визуально и музыкально завершение арки Святого воинства')" onmouseleave="hidePopup()">
+        <div class="number">8</div>
+        <img src="свет.png" alt="Момент 8">
+      </div>
+
+      <div class="cell" onmouseenter="showPopup('трофеи войны.png', 'Долгожданное прямо столкновение Дейнерис против Ланнистеров, ещё и на драконе. ЭПИК крч')" onmouseleave="hidePopup()">
+        <div class="number">9</div>
+        <img src="трофеи войны.png" alt="">
+      </div>
+
+      <div class="cell" onmouseenter="showPopup('суд тириона.png', 'Перфоманс Тириона Ланнистера')" onmouseleave="hidePopup()">
+        <div class="number">10</div>
+        <img src="суд тириона.png" alt="Момент 10">
+      </div>
+
+      <div class="cell" onmouseenter="showPopup('суровый дом.png', 'Жестокое нападение армии нежити на Одичалых. Первая серьёзная демонстрация силы Короля Ночи')" onmouseleave="hidePopup()">
+        <div class="number">11</div>
+        <img src="суровый дом.png" alt="Момент 11">
+      </div>
+
+      <div class="cell" onmouseenter="showPopup('стой у входа.png', 'Раскрытие влияния новых способностей Бранна Старка. Смерть верного Ходора')" onmouseleave="hidePopup()">
+        <div class="number">12</div>
+        <img src="стой у входа.png" alt="Момент 12">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Всплывающее изображение с текстом -->
+  <div class="popup-hover" id="popupHover">
+    <img id="popupHoverImage" src="" alt="">
+    <div class="popup-text" id="popupText">Описание момента</div>
+  </div>
+
+  <script>
+    function showPopup(src, text) {
+      document.getElementById('popupHoverImage').src = src;
+      document.getElementById('popupText').textContent = text;
+      document.getElementById('popupHover').classList.add('show');
+      document.getElementById('gridWrapper').classList.add('blur');
+    }
+
+    function hidePopup() {
+      document.getElementById('popupHover').classList.remove('show');
+      document.getElementById('gridWrapper').classList.remove('blur');
+    }
+  </script>
+
+</body>
+</html>
